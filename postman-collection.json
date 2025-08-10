@@ -1,0 +1,40 @@
+{
+  "info": {
+    "name": "Todo Backend API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "List Todos",
+      "request": {"method": "GET", "url": "http://localhost:8080/api/todos"}
+    },
+    {
+      "name": "Create Todo",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"title\": \"Buy milk\",\n  \"description\": \"2% milk\",\n  \"completed\": false\n}"},
+        "url": "http://localhost:8080/api/todos"
+      }
+    },
+    {
+      "name": "Get Todo by ID",
+      "request": {"method": "GET", "url": "http://localhost:8080/api/todos/{{id}}"}
+    },
+    {
+      "name": "Update Todo",
+      "request": {
+        "method": "PUT",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"title\": \"Buy milk and bread\",\n  \"description\": \"2% milk + whole grain bread\",\n  \"completed\": true\n}"},
+        "url": "http://localhost:8080/api/todos/{{id}}"
+      }
+    },
+    {
+      "name": "Delete Todo",
+      "request": {"method": "DELETE", "url": "http://localhost:8080/api/todos/{{id}}"}
+    }
+  ],
+  "variable": [{"key": "id", "value": "1"}]
+}
+
